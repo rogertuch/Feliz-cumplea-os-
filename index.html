@@ -127,7 +127,7 @@
       display: inline-block;
       margin: 15px 0;
       border: 1px dashed rgba(255, 51, 119, 0.3);
-    }
+    }  
   
     .signature {  
       margin-top: 30px;  
@@ -141,7 +141,7 @@
       color: #666;
       font-weight: 500;
       margin-top: -5px;
-    }
+    }  
   
     .footer {  
       margin-top: 25px;  
@@ -176,8 +176,8 @@
       transform: scale(0.98);
     }
 
-    /* Elementos flotantes optimizados */  
-    .hearts {  
+    /* Elementos flotantes de FONDO (Detrás de la carta) */  
+    .hearts-bg {  
       position: fixed;  
       inset: 0;  
       pointer-events: none;  
@@ -185,7 +185,16 @@
       z-index: 1;
     }  
   
-    .hearts span {  
+    /* Elementos flotantes de FRENTE (Delante de la carta al presionar botón) */
+    .hearts-fg {
+      position: fixed;  
+      inset: 0;  
+      pointer-events: none;  
+      overflow: hidden;  
+      z-index: 9999; /* ¡Por encima de todo! */
+    }
+
+    .hearts-bg span, .hearts-fg span {  
       position: absolute;  
       bottom: -60px;  
       font-size: 24px;  
@@ -193,15 +202,15 @@
       opacity: 0;  
     }  
   
-    /* Distribución e intervalos de los flotantes */
-    .hearts span:nth-child(1) { left: 5%; animation-duration: 7s; animation-delay: 0s; }  
-    .hearts span:nth-child(2) { left: 15%; animation-duration: 10s; animation-delay: 2s; font-size: 32px; }  
-    .hearts span:nth-child(3) { left: 30%; animation-duration: 8s; animation-delay: 1s; }  
-    .hearts span:nth-child(4) { left: 45%; animation-duration: 11s; animation-delay: 3s; font-size: 28px; }  
-    .hearts span:nth-child(5) { left: 60%; animation-duration: 9s; animation-delay: 0.5s; }  
-    .hearts span:nth-child(6) { left: 75%; animation-duration: 12s; animation-delay: 2.5s; font-size: 35px; }  
-    .hearts span:nth-child(7) { left: 88%; animation-duration: 8s; animation-delay: 1.5s; }  
-    .hearts span:nth-child(8) { left: 95%; animation-duration: 10s; animation-delay: 4s; font-size: 22px; }  
+    /* Distribución para los del fondo */
+    .hearts-bg span:nth-child(1) { left: 5%; animation-duration: 7s; animation-delay: 0s; }  
+    .hearts-bg span:nth-child(2) { left: 15%; animation-duration: 10s; animation-delay: 2s; font-size: 32px; }  
+    .hearts-bg span:nth-child(3) { left: 30%; animation-duration: 8s; animation-delay: 1s; }  
+    .hearts-bg span:nth-child(4) { left: 45%; animation-duration: 11s; animation-delay: 3s; font-size: 28px; }  
+    .hearts-bg span:nth-child(5) { left: 60%; animation-duration: 9s; animation-delay: 0.5s; }  
+    .hearts-bg span:nth-child(6) { left: 75%; animation-duration: 12s; animation-delay: 2.5s; font-size: 35px; }  
+    .hearts-bg span:nth-child(7) { left: 88%; animation-duration: 8s; animation-delay: 1.5s; }  
+    .hearts-bg span:nth-child(8) { left: 95%; animation-duration: 10s; animation-delay: 4s; font-size: 22px; }  
   
     @keyframes rise {  
       0% {  
@@ -209,10 +218,10 @@
         opacity: 0;  
       }  
       10% {  
-        opacity: 0.75;  
+        opacity: 0.8;  
       }  
       90% {  
-        opacity: 0.75;  
+        opacity: 0.8;  
       }  
       100% {  
         transform: translateY(-125vh) rotate(360deg);  
@@ -220,17 +229,10 @@
       }  
     }  
   
-    /* Adaptación perfecta para Teléfonos Móviles */  
+    /* Adaptación para Teléfonos Móviles */  
     @media (max-width: 600px) {  
-      body {
-        padding: 15px;
-      }
-
-      .card {  
-        padding: 35px 22px;  
-        border-radius: 24px;
-      }  
-  
+      body { padding: 15px; }
+      .card { padding: 35px 22px; border-radius: 24px; }  
       h1 { font-size: 44px; }  
       h2 { font-size: 26px; margin-bottom: 20px; }  
       .message { font-size: 15.5px; line-height: 1.7; text-align: center; }  
@@ -242,10 +244,17 @@
 </head>  
 <body>  
 
-  <div class="hearts" id="hearts-container">  
+  <div class="hearts-bg">  
     <span>✨</span><span>🎈</span><span>⭐</span><span>🎉</span>
     <span>💖</span><span>🎂</span><span>🌸</span><span>🥳</span>
   </div>  
+
+  <div class="hearts-fg" id="front-hearts-container"></div>
+
+  <audio id="birthday-song" loop>
+    <source src="https://docs.google.com/uc?export=download&id=1CVsGMeIgpcE4npTBhiTCO7JaAgZOAYP2" type="audio/mpeg">
+    Tu navegador no soporta este elemento de audio.
+  </audio>
 
   <div class="card">  
     <div class="icon">💌</div>  
@@ -273,7 +282,7 @@
       Marian y Roger
     </div>
 
-    <button class="magic-btn" onclick="lanzarSorpresa()">¡Presiona para una sorpresa! ✨</button>
+    <button class="magic-btn" id="action-btn" onclick="lanzarSorpresa()">¡Sorpresa & Música! ✨🎵</button>
 
     <div class="footer">  
       ✨ Que todos tus deseos se hagan realidad. ✨  
@@ -281,28 +290,23 @@
   </div>  
 
   <script>
-    // Función interactiva para lanzar más confeti al hacer clic
     function lanzarSorpresa() {
-      const contenedor = document.getElementById('hearts-container');
-      const emojis = ['🎉', '✨', '💖', '🎂', '🎈', '🥳', '⭐'];
+      const contenedorFG = document.getElementById('front-hearts-container');
+      const musica = document.getElementById('birthday-song');
+      const boton = document.getElementById('action-btn');
+      const emojis = ['🎉', '✨', '💖', '🎂', '🎈', '🥳', '⭐', '🌸'];
       
-      for (let i = 0; i < 15; i++) {
-        const elemento = document.createElement('span');
-        elemento.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-        elemento.style.left = Math.random() * 90 + 5 + '%';
-        elemento.style.fontSize = Math.random() * 20 + 20 + 'px';
-        elemento.style.animationDuration = Math.random() * 3 + 3 + 's';
-        elemento.style.animationName = 'rise';
-        elemento.style.opacity = '1';
-        
-        contenedor.appendChild(elemento);
-        
-        // Limpieza de elementos para no sobrecargar el navegador
-        setTimeout(() => {
-          elemento.remove();
-        }, 5000);
+      // Control de reproducción de la música
+      if (musica.paused) {
+        musica.play().catch(error => {
+          console.log("Error al reproducir audio: Comprueba que el archivo en Drive siga público.");
+        });
+        boton.innerHTML = "Pausar Música 🎵";
+      } else {
+        musica.pause();
+        boton.innerHTML = "Reproducir Música 🎵";
       }
-    }
-  </script>
-</body>  
-</html>
+
+      //
+
+      
