@@ -1,310 +1,173 @@
 <!DOCTYPE html>
-<html lang="es">  
-<head>  
-  <meta charset="UTF-8">  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-  <title>Feliz Cumpleaños Nicol</title>  
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">  
-  <style>  
-    * {  
-      margin: 0;  
-      padding: 0;  
-      box-sizing: border-box;  
-    }  
-  
-    body {  
-      min-height: 100vh;  
-      display: flex;  
-      justify-content: center;  
-      align-items: center;  
-      font-family: 'Poppins', sans-serif;  
-      background: linear-gradient(-45deg, #ffdee9, #b5fffc, #e0c3fc, #fbc2eb);  
-      background-size: 400% 400%;  
-      animation: bg 15s ease infinite;  
-      padding: 20px;
-      overflow-x: hidden;
-    }  
-  
-    @keyframes bg {  
-      0% { background-position: 0% 50%; }  
-      50% { background-position: 100% 50%; }  
-      100% { background-position: 0% 50%; }  
-    }  
-  
-    /* Fondo brillante y mágico */  
-    body::before {  
-      content: "";  
-      position: fixed;  
-      top: -35%;
-      left: -35%;
-      width: 170%;  
-      height: 170%;  
-      background:  
-        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.8), transparent 30%),  
-        radial-gradient(circle at 80% 20%, rgba(255,182,193,0.6), transparent 25%),  
-        radial-gradient(circle at 70% 80%, rgba(224,195,252,0.7), transparent 30%),  
-        radial-gradient(circle at 15% 75%, rgba(181,255,252,0.6), transparent 25%);  
-      animation: move 25s linear infinite;  
-      z-index: 0;
-      pointer-events: none;
-    }  
-  
-    @keyframes move {  
-      from { transform: rotate(0deg) scale(1); }  
-      to { transform: rotate(360deg) scale(1.1); }  
-    }  
-  
-    /* Tarjeta estilo Glassmorphism mejorado */  
-    .card {  
-      position: relative;  
-      width: 100%;
-      max-width: 680px;  
-      padding: 50px 40px;  
-      background: rgba(255, 255, 255, 0.45);  
-      backdrop-filter: blur(20px);  
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.6);  
-      border-radius: 30px;  
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);  
-      text-align: center;  
-      z-index: 2;  
-      animation: appear 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);  
-    }  
-  
-    @keyframes appear {  
-      from {  
-        opacity: 0;  
-        transform: translateY(50px) scale(0.9);  
-      }  
-      to {  
-        opacity: 1;  
-        transform: translateY(0) scale(1);  
-      }  
-    }  
-  
-    .icon {  
-      font-size: 65px;  
-      margin-bottom: 10px;  
-      display: inline-block;
-      animation: float 3s ease-in-out infinite;  
-    }  
-  
-    @keyframes float {  
-      0%, 100% { transform: translateY(0) rotate(0deg); }  
-      50% { transform: translateY(-12px) rotate(5deg); }  
-    }  
-  
-    h1 {  
-      font-size: 55px;  
-      font-family: 'Great Vibes', cursive;  
-      color: #ff3377;  
-      margin-bottom: 5px;  
-      text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
-    }  
-  
-    h2 {  
-      font-size: 34px;  
-      color: #5138c2;  
-      margin-bottom: 25px;  
-      font-weight: 600;
-    }  
-  
-    .message {  
-      font-size: 17.5px;  
-      line-height: 1.8;  
-      color: #333333;  
-      text-align: justify;
-      text-justify: inter-word;
-      margin-bottom: 20px;
-    }  
-    
-    .highlight-box {
-      background: rgba(255, 255, 255, 0.4);
-      padding: 15px;
-      border-radius: 15px;
-      font-weight: 600;
-      color: #ff3377;
-      display: inline-block;
-      margin: 15px 0;
-      border: 1px dashed rgba(255, 51, 119, 0.3);
-    }
-  
-    .signature {  
-      margin-top: 30px;  
-      font-size: 36px;  
-      font-family: 'Great Vibes', cursive;  
-      color: #5138c2;  
-    }  
-    
-    .signature-sub {
-      font-size: 16px;
-      color: #666;
-      font-weight: 500;
-      margin-top: -5px;
-    }
-  
-    .footer {  
-      margin-top: 25px;  
-      font-size: 13.5px;  
-      color: #555;  
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }  
-  
-    /* Botón Interactivo de Sorpresa */
-    .magic-btn {
-      background: linear-gradient(135deg, #ff3377, #7a57ff);
-      color: white;
-      border: none;
-      padding: 12px 28px;
-      font-size: 15px;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 600;
-      border-radius: 50px;
-      cursor: pointer;
-      margin-top: 20px;
-      box-shadow: 0 5px 15px rgba(255, 51, 119, 0.3);
-      transition: all 0.3s ease;
-    }
-
-    .magic-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 8px 20px rgba(122, 87, 255, 0.4);
-    }
-
-    .magic-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Elementos flotantes optimizados */  
-    .hearts {  
-      position: fixed;  
-      inset: 0;  
-      pointer-events: none;  
-      overflow: hidden;  
-      z-index: 1;
-    }  
-  
-    .hearts span {  
-      position: absolute;  
-      bottom: -60px;  
-      font-size: 24px;  
-      animation: rise linear infinite;  
-      opacity: 0;  
-    }  
-  
-    /* Distribución e intervalos de los flotantes */
-    .hearts span:nth-child(1) { left: 5%; animation-duration: 7s; animation-delay: 0s; }  
-    .hearts span:nth-child(2) { left: 15%; animation-duration: 10s; animation-delay: 2s; font-size: 32px; }  
-    .hearts span:nth-child(3) { left: 30%; animation-duration: 8s; animation-delay: 1s; }  
-    .hearts span:nth-child(4) { left: 45%; animation-duration: 11s; animation-delay: 3s; font-size: 28px; }  
-    .hearts span:nth-child(5) { left: 60%; animation-duration: 9s; animation-delay: 0.5s; }  
-    .hearts span:nth-child(6) { left: 75%; animation-duration: 12s; animation-delay: 2.5s; font-size: 35px; }  
-    .hearts span:nth-child(7) { left: 88%; animation-duration: 8s; animation-delay: 1.5s; }  
-    .hearts span:nth-child(8) { left: 95%; animation-duration: 10s; animation-delay: 4s; font-size: 22px; }  
-  
-    @keyframes rise {  
-      0% {  
-        transform: translateY(0) rotate(0deg);  
-        opacity: 0;  
-      }  
-      10% {  
-        opacity: 0.75;  
-      }  
-      90% {  
-        opacity: 0.75;  
-      }  
-      100% {  
-        transform: translateY(-125vh) rotate(360deg);  
-        opacity: 0;  
-      }  
-    }  
-  
-    /* Adaptación perfecta para Teléfonos Móviles */  
-    @media (max-width: 600px) {  
-      body {
-        padding: 15px;
-      }
-
-      .card {  
-        padding: 35px 22px;  
-        border-radius: 24px;
-      }  
-  
-      h1 { font-size: 44px; }  
-      h2 { font-size: 26px; margin-bottom: 20px; }  
-      .message { font-size: 15.5px; line-height: 1.7; text-align: center; }  
-      .highlight-box { width: 100%; font-size: 15px; }
-      .signature { font-size: 32px; margin-top: 25px; }  
-      .magic-btn { width: 100%; padding: 14px; }
-    }  
-  </style>  
-</head>  
-<body>  
-
-  <div class="hearts" id="hearts-container">  
-    <span>✨</span><span>🎈</span><span>⭐</span><span>🎉</span>
-    <span>💖</span><span>🎂</span><span>🌸</span><span>🥳</span>
-  </div>  
-
-  <div class="card">  
-    <div class="icon">💌</div>  
-    <h1>¡Feliz Cumpleaños!</h1>  
-    <h2>Nicol 🎉</h2>  
-    
-    <div class="message">  
-      Hoy queremos desearte un día lleno de alegría, sonrisas y momentos inolvidables.
-      <br><br>
-      Que este nuevo año de vida venga acompañado de mucha salud, felicidad, nuevos aprendizajes, metas cumplidas y experiencias que te hagan crecer y sonreír cada día.
-      <br><br>
-      Esperamos que disfrutes muchísimo este día junto a las personas que más aprecias y que nunca te falten razones para celebrar, soñar y seguir adelante con todos tus proyectos.
-      <br><br>
-      Gracias por ser una persona tan especial. Que este cumpleaños marque el inicio de un año lleno de oportunidades, buenos recuerdos y momentos maravillosos.
-      <br><br>
-      <div class="highlight-box">
-        🥳🎂 ¡Disfruta muchísimo tu cumpleaños! 🎂🥳
-      </div>
-    </div>  
-
-    <div class="signature">  
-      Con mucho cariño ❤️
-    </div>  
-    <div class="signature-sub">
-      Marian y Roger
-    </div>
-
-    <button class="magic-btn" onclick="lanzarSorpresa()">¡Presiona para una sorpresa! ✨</button>
-
-    <div class="footer">  
-      ✨ Que todos tus deseos se hagan realidad. ✨  
-    </div>  
-  </div>  
-
-  <script>
-    // Función interactiva para lanzar más confeti al hacer clic
-    function lanzarSorpresa() {
-      const contenedor = document.getElementById('hearts-container');
-      const emojis = ['🎉', '✨', '💖', '🎂', '🎈', '🥳', '⭐'];
-      
-      for (let i = 0; i < 15; i++) {
-        const elemento = document.createElement('span');
-        elemento.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-        elemento.style.left = Math.random() * 90 + 5 + '%';
-        elemento.style.fontSize = Math.random() * 20 + 20 + 'px';
-        elemento.style.animationDuration = Math.random() * 3 + 3 + 's';
-        elemento.style.animationName = 'rise';
-        elemento.style.opacity = '1';
-        
-        contenedor.appendChild(elemento);
-        
-        // Limpieza de elementos para no sobrecargar el navegador
-        setTimeout(() => {
-          elemento.remove();
-        }, 5000);
-      }
-    }
-  </script>
-</body>  
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Nicol</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(-45deg,#ffdee9,#b5fffc,#ffe6fa,#d7ecff);
+  background-size:400% 400%;
+  animation:bg 15s ease infinite;
+  overflow:hidden;
+}
+@keyframes bg{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+/* Partículas brillantes */
+body::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-image:url('https://www.transparenttextures.com/patterns/stardust.png');
+  opacity:.15;
+  animation:twinkle 8s linear infinite;
+}
+@keyframes twinkle{
+  from{transform:scale(1);}
+  to{transform:scale(1.05);}
+}
+.card{
+  position:relative;
+  width:min(92%,780px);
+  padding:55px;
+  background:rgba(255,255,255,.35);
+  backdrop-filter:blur(20px);
+  border:2px solid rgba(255,255,255,.6);
+  border-radius:35px;
+  box-shadow:0 25px 60px rgba(0,0,0,.2);
+  text-align:center;
+  z-index:2;
+  animation:appear 1.4s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(40px) scale(.95);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:40px;
+  padding:2px;
+  background:linear-gradient(135deg,#ff4f92,#6b55d8,#7a57ff,#ffb347);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:borderGlow 6s linear infinite;
+}
+@keyframes borderGlow{
+  0%{filter:hue-rotate(0deg);}
+  100%{filter:hue-rotate(360deg);}
+}
+.icon{
+  font-size:70px;
+  margin-bottom:15px;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+h1{
+  font-size:58px;
+  font-family:'Great Vibes',cursive;
+  color:#ff4f92;
+  margin-bottom:10px;
+}
+h2{
+  font-size:32px;
+  color:#6b55d8;
+  margin-bottom:30px;
+}
+.message{
+  font-size:19px;
+  line-height:1.9;
+  color:#333;
+}
+.signature{
+  margin-top:40px;
+  font-size:32px;
+  font-family:'Great Vibes',cursive;
+  color:#7a57ff;
+}
+.footer{
+  margin-top:18px;
+  font-size:14px;
+  color:#555;
+}
+.hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.hearts span{
+  position:absolute;
+  bottom:-50px;
+  font-size:22px;
+  animation:rise linear infinite;
+  opacity:.7;
+}
+.hearts span:nth-child(1){left:8%;animation-duration:8s;}
+.hearts span:nth-child(2){left:22%;animation-duration:10s;font-size:30px;}
+.hearts span:nth-child(3){left:40%;animation-duration:9s;}
+.hearts span:nth-child(4){left:60%;animation-duration:11s;font-size:28px;}
+.hearts span:nth-child(5){left:80%;animation-duration:8s;}
+.hearts span:nth-child(6){left:92%;animation-duration:12s;font-size:30px;}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0deg);opacity:0;}
+  20%{opacity:.7;}
+  100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}
+}
+@media(max-width:700px){
+  .card{padding:35px 25px;}
+  h1{font-size:46px;}
+  h2{font-size:24px;}
+  .message{font-size:17px;}
+  .signature{font-size:28px;}
+}
+</style>
+</head>
+<body>
+<div class="hearts">
+  <span>✨</span><span>🎈</span><span>⭐</span><span>🎉</span><span>💖</span><span>🎂</span>
+</div>
+<div class="card">
+  <div class="icon">💌</div>
+  <h1>¡Feliz Cumpleaños!</h1>
+  <h2>Nicol 🎉</h2>
+  <div class="message">
+    Hoy queremos desearte un día lleno de alegría, sonrisas y momentos inolvidables.
+    <br><br>
+    Que este nuevo año de vida venga acompañado de mucha salud, felicidad, nuevos aprendizajes, metas cumplidas y experiencias que te hagan crecer y sonreír cada día.
+    <br><br>
+    Esperamos que disfrutes muchísimo este día junto a las personas que más aprecias y que nunca te falten razones para celebrar, soñar y seguir adelante con todos tus proyectos.
+    <br><br>
+    Gracias por ser una persona tan especial. Que este cumpleaños marque el inicio de un año lleno de oportunidades, buenos recuerdos y momentos maravillosos.
+    <br><br>
+    🥳🎂 ¡Disfruta muchísimo tu cumpleaños! 🎂🥳
+  </div>
+  <div class="signature">
+    Con mucho cariño ❤️<br>Marian y Roger
+  </div>
+  <div class="footer">
+    ✨ Que todos tus deseos se hagan realidad. ✨
+  </div>
+</div>
+</body>
 </html>
-
-
