@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Cumpleaños Nicol</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#7F7FD5,#86A8E7,#91EAE4,#FFD6E8);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+position:relative;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Burbujas */
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(110vh) scale(.3);
+}
+to{
+transform:translateY(-120vh) scale(1.2);
+}
+}
+
+.container{
+perspective:2000px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.envelope{
+width:320px;
+height:220px;
+position:relative;
+cursor:pointer;
+transform-style:preserve-3d;
+transition:1s;
+}
+
+.front{
+position:absolute;
+width:100%;
+height:100%;
+background:#ffb6c1;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 25px 40px rgba(0,0,0,.25);
+}
+
+.front:before{
+content:"";
+position:absolute;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:120px solid #ffc9d3;
+top:0;
+left:0;
+transform-origin:top;
+transition:1s;
+z-index:5;
+}
+
+.front:after{
+content:"📩";
+font-size:55px;
+position:absolute;
+left:50%;
+top:52%;
+transform:translate(-50%,-50%);
+z-index:3;
+}
+
+.letter{
+
+position:absolute;
+left:10px;
+top:10px;
+width:300px;
+height:200px;
+background:white;
+border-radius:10px;
+padding:20px;
+text-align:center;
+transition:1s;
+overflow:auto;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.letter h1{
+color:#7F7FD5;
+margin-bottom:15px;
+font-size:28px;
+}
+
+.letter p{
+font-size:18px;
+line-height:1.6;
+color:#555;
+}
+
+.signature{
+margin-top:18px;
+font-weight:bold;
+color:#7F7FD5;
+font-size:20px;
+}
+
+.open .front:before{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+transform:translateY(-130px);
+height:370px;
+z-index:10;
+}
+
+.tap{
+position:absolute;
+bottom:-55px;
+width:100%;
+text-align:center;
+color:white;
+font-weight:bold;
+font-size:18px;
+text-shadow:0 2px 5px rgba(0,0,0,.3);
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.1);
+}
+}
+
+/* Confeti */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+/* Corazones */
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:up 3s linear forwards;
+}
+
+@keyframes up{
+to{
+transform:translateY(-350px);
+opacity:0;
+}
+}
+
+@media(max-width:500px){
+
+.envelope{
+width:280px;
+height:190px;
+}
+
+.front:before{
+border-left:140px solid transparent;
+border-right:140px solid transparent;
+border-top:100px solid #ffc9d3;
+}
+
+.letter{
+width:260px;
+height:170px;
+left:10px;
+}
+
+.open .letter{
+height:340px;
+}
+
+.letter h1{
+font-size:23px;
+}
+
+.letter p{
+font-size:17px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<div class="container">
+
+<div class="envelope" id="envelope">
+
+<div class="front"></div>
+
+<div class="letter">
+
+<h1>🎉 ¡Feliz Cumpleaños Nicol! 🎂</h1>
+
+<p>
+
+Hoy es un día especial y queremos desearte un cumpleaños lleno de alegría,
+muchas sonrisas, momentos inolvidables y grandes bendiciones.
+
+<br><br>
+
+Que este nuevo año de vida venga acompañado de salud, felicidad,
+éxitos y muchas experiencias bonitas.
+
+<br><br>
+
+Disfruta muchísimo tu día junto a las personas que más aprecias.
+
+🥳🎈🎁
+
+</p>
+
+<div class="signature">
+
+Con mucho cariño,<br>
+
+Marian y Roger 💙
+
+</div>
+
+</div>
+
+<div class="tap">
+👆 Toca la carta para abrirla
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const envelope=document.getElementById("envelope");
+
+let opened=false;
+
+envelope.onclick=()=>{
+
+opened=!opened;
+
+envelope.classList.toggle("open");
+
+if(opened){
+
+confetti();
+
+hearts();
+
+}
+
+}
+
+function confetti(){
+
+const colors=[
+"#ff4d6d",
+"#4ecdc4",
+"#ffd166",
+"#7b2cbf",
+"#06d6a0",
+"#118ab2"
+];
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+c.style.animationDuration=(3+Math.random()*3)+"s";
+
+c.style.transform="rotate("+Math.random()*360+"deg)";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),6000);
+
+}
+
+}
+
+function hearts(){
+
+const emojis=["💙","💛","💜","🩵","✨","🎉"];
+
+for(let i=0;i<35;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+h.style.left=(window.innerWidth/2-80+Math.random()*160)+"px";
+
+h.style.top=(window.innerHeight/2+60)+"px";
+
+h.style.animationDuration=(2+Math.random()*2)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),4000);
+
+}
+
+}
+
+// Fondo
+
+for(let i=0;i<40;i++){
+
+let b=document.createElement("div");
+
+b.className="circle";
+
+let s=10+Math.random()*60;
+
+b.style.width=s+"px";
+
+b.style.height=s+"px";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.animationDuration=(10+Math.random()*15)+"s";
+
+b.style.animationDelay=Math.random()*10+"s";
+
+document.getElementById("bg").appendChild(b);
+
+}
+
+</script>
+
+</body>
+</html>
