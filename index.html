@@ -251,7 +251,7 @@
 
   <div class="hearts-fg" id="front-hearts-container"></div>
 
-  <audio id="birthday-song" loop>
+  <audio id="birthday-song" loop preload="auto">
     <source src="https://files.catbox.moe/srasg9.mp3" type="audio/mpeg">
     Tu navegador no soporta este elemento de audio.
   </audio>
@@ -296,17 +296,42 @@
       const boton = document.getElementById('action-btn');
       const emojis = ['🎉', '✨', '💖', '🎂', '🎈', '🥳', '⭐', '🌸'];
       
-      // Control de reproducción de la música
-      if (musica.paused) {
-        musica.play().catch(error => {
-          console.log("Error al reproducir audio: Comprueba que el archivo en Drive siga público.");
-        });
-        boton.innerHTML = "Pausar Música 🎵";
-      } else {
-        musica.pause();
-        boton.innerHTML = "Reproducir Música 🎵";
+      // 1. Lluvia de emojis garantizada (independiente de la música)
+      for (let i = 0; i < 20; i++) {
+        const elemento = document.createElement('span');
+        elemento.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        elemento.style.left = Math.random() * 92 + 4 + '%';
+        elemento.style.fontSize = Math.random() * 25 + 22 + 'px';
+        elemento.style.animationDuration = Math.random() * 2.5 + 2.5 + 's';
+        elemento.style.animationName = 'rise';
+        elemento.style.opacity = '1';
+        
+        contenedorFG.appendChild(elemento);
+        
+        setTimeout(() => {
+          elemento.remove();
+        }, 5000);
       }
 
-      //
+      // 2. Control de reproducción de la música encapsulado para evitar bloqueos
+      try {
+        if (musica.paused) {
+          musica.play().then(() => {
+            boton.innerHTML = "Pausar Música 🎵";
+          }).catch(error => {
+            console.log("El navegador bloqueó temporalmente el inicio del audio, reintentando...");
+          });
+        } else {
+          musica.pause();
+          boton.innerHTML = "Reproducir Música 🎵";
+        }
+      } catch (e) {
+        console.error("Error con el elemento de audio:", e);
+      }
+    }
+  </script>
+</body>  
+</html>
+
 
       
